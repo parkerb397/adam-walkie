@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#05080f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ADAM">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="walkie.css">
+<link rel="stylesheet" href="app.css">
+<title>ADAM // Walkie</title>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+
+<header class="top">
+  <div class="brand"><b>STARNET</b><span>ADAM // WALKIE</span></div>
+  <div class="link" id="link"><i></i><span id="linkTxt">CONNECTING</span></div>
+  <button class="gear" id="gear" aria-label="Settings">&#9881;</button>
+</header>
+<div class="limits" id="limits">
+  <div class="lim" id="lim5"><span>5H</span><i><b></b></i><em>unknown</em></div>
+  <div class="lim" id="limW"><span>WEEK</span><i><b></b></i><em>unknown</em></div>
+  <small id="limAge"></small>
+</div>
+<div class="banner" id="banner" hidden></div>
+
+<main>
+  <section class="hud">
+    <button class="ptt" id="ptt" aria-label="Hold to talk to ADAM">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="r0" cx="100" cy="100" r="94"/>
+        <circle class="r1" cx="100" cy="100" r="82"/>
+        <circle class="r2" cx="100" cy="100" r="70"/>
+        <circle class="lvl" id="lvl" cx="100" cy="100" r="58"/>
+        <g class="ticks"></g>
+      </svg>
+      <span class="core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></span>
+    </button>
+    <div class="state" id="state">HOLD TO TALK</div>
+    <div class="caption" id="caption">Hold the ring and talk, or type below.</div>
+    <div class="row">
+      <button class="pill" id="voiceBtn" aria-pressed="true">Voice on</button>
+      <button class="pill warn" id="stopBtn" hidden>Stop</button>
+    </div>
+  </section>
+  <section class="feed" id="feed" aria-live="polite"></section>
+</main>
+
+<footer class="bottom">
+  <div class="chips" id="chips">
+    <button data-say="Quick status: what's done, what's running, what needs me?">Status</button>
+    <button data-say="Is everything on my PC and HQ up right now?">Check HQ</button>
+  </div>
+  <form class="type" id="typeForm" autocomplete="off">
+    <input id="typeIn" placeholder="Type to ADAM..." enterkeyhint="send">
+    <button aria-label="Send">&#10148;</button>
+  </form>
+</footer>
+
+<div class="sheet" id="setup" hidden>
+  <div class="card">
+    <h2>Link to your PC</h2>
+    <p>Paste your private phone HQ link (the one that ends in <b>?k=...</b>). The key stays on this phone only.</p>
+    <input id="setLink" placeholder="https://....trycloudflare.com/?k=..." autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p class="fine">The app itself is always installable and opens anytime. Answers still need your PC on with the tunnel running. When it isn't, messages wait here and send by themselves when the link is back.</p>
+    <div class="row"><button class="pill" id="setSave">Save</button><button class="pill" id="setClose">Close</button></div>
+    <p class="fine" id="setInfo"></p>
+  </div>
+</div>
+
+<audio id="player" playsinline></audio>
+<script src="walkie.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* installable walkie: limits bar, offline banner, setup sheet (on top of walkie.css) */
+.top{position:relative}
+.gear{background:none;border:0;color:#7fd8ff;font-size:22px;padding:4px 8px;margin-left:6px;cursor:pointer}
+.limits{display:flex;gap:10px;align-items:center;padding:4px 14px 6px;font:600 11px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:#8fb7c9;position:relative;z-index:2}
+.lim{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.lim span{color:#5fc8f0}
+.lim i{flex:1;height:5px;background:rgba(127,216,255,.14);border-radius:3px;overflow:hidden;min-width:30px}
+.lim i b{display:block;height:100%;width:0;background:#38d3ff;transition:width .4s}
+.lim.warn i b{background:#ffb020}.lim.bad i b{background:#ff4d5e}
+.lim em{font-style:normal;color:#d7f3ff;white-space:nowrap}
+.limits small{color:#5d7c8b;white-space:nowrap}
+.banner{margin:0 12px 6px;padding:8px 12px;border:1px solid #ff9f2e;color:#ffd9a8;background:rgba(255,140,0,.1);border-radius:8px;font-size:13px;position:relative;z-index:2}
+.msg .tag{display:inline-block;margin-left:6px;font-size:11px;color:#ffb020;letter-spacing:.06em}
+.sheet{position:fixed;inset:0;background:rgba(2,5,10,.82);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
+.sheet[hidden]{display:none}
+.sheet .card{background:#0a1220;border:1px solid #1f5b78;border-radius:14px;padding:18px;max-width:420px;width:100%;color:#d7f3ff}
+.sheet h2{margin:0 0 8px;font-size:18px;letter-spacing:.06em;color:#7fd8ff}
+.sheet input{width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #1f5b78;background:#050a12;color:#fff;font-size:15px;margin:8px 0}
+.sheet .fine{font-size:12px;color:#8fb7c9}
