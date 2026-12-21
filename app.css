@@ -1,6 +1,7 @@
 /* installable walkie: limits bar, offline banner, setup sheet (on top of walkie.css) */
 .top{position:relative}
 .gear{background:none;border:0;color:#7fd8ff;font-size:22px;padding:4px 8px;margin-left:6px;cursor:pointer}
+.gear.brief{font-size:11px;letter-spacing:.12em;border:1px solid #7fd8ff55;border-radius:6px;padding:5px 8px}
 .limits{display:flex;gap:10px;align-items:center;padding:4px 14px 6px;font:600 11px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:#8fb7c9;position:relative;z-index:2}
 .lim{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
 .lim span{color:#5fc8f0}

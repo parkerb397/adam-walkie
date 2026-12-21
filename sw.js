@@ -1,6 +1,6 @@
 // ADAM walkie: offline app shell. Network first for the app's own files (updates land on the next open),
 // cached copy when offline. Calls to the PC (other origins) are never cached.
-var CACHE = 'adam-walkie-1.0.0';
+var CACHE = 'adam-walkie-1.0.1';
 var SHELL = ['./', './index.html', './walkie.css', './app.css', './walkie.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));

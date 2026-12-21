@@ -4,7 +4,7 @@
 // Offline: messages wait in a local queue and send by themselves when ADAM is reachable again.
 (function () {
   'use strict';
-  var VERSION = '1.0.0';
+  var VERSION = '1.0.1';
   var $ = function (id) { return document.getElementById(id); };
   var body = document.body, feed = $('feed'), player = $('player');
   var K = { base: 'adam.base', key: 'adam.key', queue: 'adam.queue', feed: 'adam.feed', voice: 'walkie.voice', limits: 'adam.limits' };
@@ -191,6 +191,11 @@
   // ---------- setup: paste the phone HQ link (https://x.trycloudflare.com/?k=KEY) ----------
   function openSetup() { $('setup').hidden = false; $('setLink').value = base ? base + '/?k=' + (key ? '•••••' : '') : ''; $('setInfo').textContent = 'App v' + VERSION + (base ? ' · linked to ' + base.replace(/^https:\/\//, '') : ''); }
   $('gear').onclick = openSetup;
+  // morning brief lives on the PC (HQ); open it through the tunnel with the saved key (gateway sets its cookie, then drops ?k)
+  $('briefBtn').onclick = function () {
+    if (!base || !key) { openSetup(); $('setInfo').textContent = 'Paste your phone link first, then BRIEF works.'; return; }
+    window.open(base + '/MORNING-BRIEF.html?k=' + encodeURIComponent(key), '_blank');
+  };
   $('setClose').onclick = function () { $('setup').hidden = true; };
   $('setSave').onclick = function () {
     var v = $('setLink').value.trim(), u;
